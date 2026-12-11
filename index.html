@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>THE LAST CLUE · 마지막 단서</title>
+  <meta name="description" content="예/아니요 질문으로 사건의 진실을 밝히는 한국어 인터랙티브 추리 게임. 내장 12개 사건, 최대 6인 온라인 협력 멀티플레이." />
+  <meta name="theme-color" content="#0B1020" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="THE LAST CLUE · 마지막 단서" />
+  <meta property="og:description" content="당신은 사건의 진실을 밝혀낼 수 있습니까? 친구와 링크만 공유해 바로 함께 플레이하는 추리 게임." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="./app.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1020'/%3E%3Ccircle cx='28' cy='28' r='12' fill='none' stroke='%23D6B36A' stroke-width='5'/%3E%3Cline x1='37' y1='37' x2='49' y2='49' stroke='%23D6B36A' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <div id="root">
+    <div class="boot-splash">
+      <div class="boot-title">THE LAST CLUE</div>
+      <div class="boot-sub" id="boot-status">사건 파일을 여는 중…</div>
+    </div>
+  </div>
+  <noscript>
+    <div class="boot-splash">
+      <div class="boot-title">JavaScript가 필요합니다</div>
+      <div class="boot-sub">브라우저 설정에서 JavaScript를 켜고 다시 열어 주세요.</div>
+    </div>
+  </noscript>
+  <script>
+    // 모듈 로드가 실패하면 빈 화면 대신 안내를 보여준다.
+    (function () {
+      var el = document.getElementById('boot-status');
+      function fail(msg) {
+        if (!el) return;
+        if (!document.getElementById('root').querySelector('.boot-splash')) return;
+        el.textContent = msg;
+        el.style.color = '#F87171';
+      }
+      window.addEventListener('error', function (e) {
+        if (e && e.target && e.target.tagName === 'SCRIPT') {
+          fail('스크립트를 불러오지 못했습니다. 네트워크를 확인하고 새로고침해 주세요.');
+        }
+      }, true);
+      setTimeout(function () {
+        fail('로딩이 오래 걸립니다. 새로고침하거나 Chrome/Edge 최신 버전으로 열어 주세요.');
+      }, 15000);
+    })();
+  </script>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
